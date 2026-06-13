@@ -3,12 +3,22 @@ import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 
-/// Bottom navigation scaffold hosting the three main branches
-/// (Tasks / Habits / Settings). Mirrors the 3-tab layout of the original app.
+/// Adaptive navigation scaffold hosting the three main branches
+/// (Tasks / Habits / Settings).
+///
+/// On narrow windows (phones) it shows a bottom [NavigationBar]; on wider
+/// windows (tablets, desktop, large web) it shows a side [NavigationRail],
+/// which is the idiomatic layout for those form factors.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
+
+  /// Below this width a bottom bar is used; at or above it, a side rail.
+  static const double _railBreakpoint = 600;
+
+  /// At or above this width the rail shows labels next to icons (extended).
+  static const double _extendedRailBreakpoint = 1100;
 
   void _goBranch(int index) {
     navigationShell.goBranch(
@@ -20,29 +30,83 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      body: navigationShell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: _goBranch,
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.check_circle_outline),
-            selectedIcon: const Icon(Icons.check_circle),
-            label: l10n.tasks,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.local_fire_department_outlined),
-            selectedIcon: const Icon(Icons.local_fire_department),
-            label: l10n.habits,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.settings_outlined),
-            selectedIcon: const Icon(Icons.settings),
-            label: l10n.settings,
-          ),
-        ],
+    final destinations = <_Destination>[
+      _Destination(
+        icon: Icons.check_circle_outline,
+        selectedIcon: Icons.check_circle,
+        label: l10n.tasks,
       ),
+      _Destination(
+        icon: Icons.local_fire_department_outlined,
+        selectedIcon: Icons.local_fire_department,
+        label: l10n.habits,
+      ),
+      _Destination(
+        icon: Icons.settings_outlined,
+        selectedIcon: Icons.settings,
+        label: l10n.settings,
+      ),
+    ];
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final useRail = constraints.maxWidth >= _railBreakpoint;
+        if (!useRail) {
+          return Scaffold(
+            body: navigationShell,
+            bottomNavigationBar: NavigationBar(
+              selectedIndex: navigationShell.currentIndex,
+              onDestinationSelected: _goBranch,
+              destinations: [
+                for (final d in destinations)
+                  NavigationDestination(
+                    icon: Icon(d.icon),
+                    selectedIcon: Icon(d.selectedIcon),
+                    label: d.label,
+                  ),
+              ],
+            ),
+          );
+        }
+
+        final extended = constraints.maxWidth >= _extendedRailBreakpoint;
+        return Scaffold(
+          body: Row(
+            children: [
+              NavigationRail(
+                extended: extended,
+                labelType: extended
+                    ? NavigationRailLabelType.none
+                    : NavigationRailLabelType.all,
+                selectedIndex: navigationShell.currentIndex,
+                onDestinationSelected: _goBranch,
+                destinations: [
+                  for (final d in destinations)
+                    NavigationRailDestination(
+                      icon: Icon(d.icon),
+                      selectedIcon: Icon(d.selectedIcon),
+                      label: Text(d.label),
+                    ),
+                ],
+              ),
+              const VerticalDivider(width: 1, thickness: 1),
+              Expanded(child: navigationShell),
+            ],
+          ),
+        );
+      },
     );
   }
+}
+
+class _Destination {
+  const _Destination({
+    required this.icon,
+    required this.selectedIcon,
+    required this.label,
+  });
+
+  final IconData icon;
+  final IconData selectedIcon;
+  final String label;
 }
