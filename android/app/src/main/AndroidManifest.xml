@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Required so google_fonts can fetch font files at runtime. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="grit_flutter"
         android:name="${applicationName}"
