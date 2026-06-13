@@ -55,7 +55,7 @@ class _CategoryEditDialogState extends ConsumerState<CategoryEditDialog> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.edit_outlined),
+                    icon: const Icon(Icons.edit),
                     onPressed: () => CategoryUpsertSheet.show(
                       context,
                       category: category,
@@ -64,7 +64,7 @@ class _CategoryEditDialogState extends ConsumerState<CategoryEditDialog> {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.delete_outline),
+                    icon: const Icon(Icons.delete),
                     onPressed: entries.length > 1
                         ? () => _confirmDelete(context, controller, category)
                         : null,
@@ -74,7 +74,7 @@ class _CategoryEditDialogState extends ConsumerState<CategoryEditDialog> {
                       index: index,
                       child: const Padding(
                         padding: EdgeInsets.symmetric(horizontal: 8),
-                        child: Icon(Icons.drag_handle),
+                        child: Icon(Icons.drag_indicator),
                       ),
                     ),
                 ],
@@ -101,7 +101,7 @@ class _CategoryEditDialogState extends ConsumerState<CategoryEditDialog> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        icon: const Icon(Icons.warning_amber_rounded),
+        icon: const Icon(Icons.warning),
         title: Text(l10n.delete),
         content: Text(l10n.deleteCategory),
         actions: [

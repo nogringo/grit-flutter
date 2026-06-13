@@ -30,6 +30,7 @@ class TasksController extends Notifier<TaskState> {
 
   bool _is24Hour = false;
   bool _reorderTasks = true;
+  bool _editMode = false;
 
   TasksRepository get _repo => ref.read(tasksRepositoryProvider);
 
@@ -73,6 +74,7 @@ class TasksController extends Notifier<TaskState> {
       completedTasks: _completed,
       is24Hour: _is24Hour,
       reorderTasks: _reorderTasks,
+      editMode: _editMode,
       loading: _loading,
     );
   }
@@ -113,6 +115,12 @@ class TasksController extends Notifier<TaskState> {
 
   void changeCategory(Category category) {
     _currentCategoryId = category.id;
+    _editMode = false; // leaving reorder mode when switching category
+    state = _compute();
+  }
+
+  void setEditMode(bool value) {
+    _editMode = value;
     state = _compute();
   }
 

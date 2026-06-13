@@ -30,15 +30,17 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    // Icons mirror the original Grit section icons: checklist (Tasks),
+    // alarm (Habits), settings (Settings).
     final destinations = <_Destination>[
       _Destination(
-        icon: Icons.check_circle_outline,
-        selectedIcon: Icons.check_circle,
+        icon: Icons.checklist,
+        selectedIcon: Icons.checklist,
         label: l10n.tasks,
       ),
       _Destination(
-        icon: Icons.local_fire_department_outlined,
-        selectedIcon: Icons.local_fire_department,
+        icon: Icons.alarm,
+        selectedIcon: Icons.alarm,
         label: l10n.habits,
       ),
       _Destination(

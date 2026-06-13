@@ -12,6 +12,7 @@ class TaskState {
     this.completedTasks = const [],
     this.is24Hour = false,
     this.reorderTasks = true,
+    this.editMode = false,
     this.loading = true,
   });
 
@@ -20,6 +21,10 @@ class TaskState {
   final List<Task> completedTasks;
   final bool is24Hour;
   final bool reorderTasks;
+
+  /// Whether the manual drag-to-reorder mode is active (toggled from the top
+  /// bar), as opposed to the [reorderTasks] preference.
+  final bool editMode;
   final bool loading;
 
   /// Tasks for the currently selected category.
@@ -48,6 +53,7 @@ class TaskState {
     List<Task>? completedTasks,
     bool? is24Hour,
     bool? reorderTasks,
+    bool? editMode,
     bool? loading,
   }) {
     return TaskState(
@@ -58,6 +64,7 @@ class TaskState {
       completedTasks: completedTasks ?? this.completedTasks,
       is24Hour: is24Hour ?? this.is24Hour,
       reorderTasks: reorderTasks ?? this.reorderTasks,
+      editMode: editMode ?? this.editMode,
       loading: loading ?? this.loading,
     );
   }
