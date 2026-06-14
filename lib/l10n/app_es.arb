@@ -68,6 +68,10 @@
   "showHabits": "Mostrar hábitos primero",
   "showHabitsDesc": "Mostrar la página de hábitos primero al iniciar la aplicación",
   "language": "Idioma",
+  "aboutMotivation": "Hay muchas apps de tareas y seguimiento de hábitos, pero pocas combinan las funciones y el diseño cuidado de Grit. Esta reescritura en Flutter lleva Grit a una única base de código que funciona en las seis plataformas de Flutter (iOS, Android, web, macOS, Windows y Linux), incluido iOS, que la original no cubre.",
+  "sourceCode": "Código fuente",
+  "originalApp": "Basado en Grit de shub39",
+  "license": "Licencia",
   "about": "Acerca de",
   "changelog": "Registro de cambios",
   "version": "Versión"

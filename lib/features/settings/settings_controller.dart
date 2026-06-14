@@ -29,6 +29,7 @@ class SettingsController extends Notifier<SettingsState> {
   static const _kNotifications = 'notifications_enabled';
   static const _kBiometric = 'biometric_lock_enabled';
   static const _kTaskReorder = 'task_reorder_enabled';
+  static const _kLocale = 'locale_code';
 
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
 
@@ -58,7 +59,18 @@ class SettingsController extends Notifier<SettingsState> {
           p.getBool(_kBiometric) ?? defaults.biometricLockEnabled,
       taskReorderEnabled:
           p.getBool(_kTaskReorder) ?? defaults.taskReorderEnabled,
+      localeCode: p.getString(_kLocale),
     );
+  }
+
+  /// Sets the app language; pass null to follow the system locale.
+  Future<void> setLocale(String? code) async {
+    state = state.copyWith(localeCode: code, clearLocale: code == null);
+    if (code == null) {
+      await _prefs.remove(_kLocale);
+    } else {
+      await _prefs.setString(_kLocale, code);
+    }
   }
 
   Future<void> setAppTheme(AppTheme value) async {

@@ -346,6 +346,26 @@
     "description": "Settings entry showing app information and credits."
   },
 
+  "aboutMotivation": "There are plenty of todo and habit tracker apps, but few combine the features and clean design of Grit. This Flutter rewrite brings Grit to a single codebase running on all six Flutter platforms (iOS, Android, web, macOS, Windows and Linux), including iOS, which the original does not cover.",
+  "@aboutMotivation": {
+    "description": "Short paragraph on the About page explaining why this app exists."
+  },
+
+  "sourceCode": "Source code",
+  "@sourceCode": {
+    "description": "About page entry linking to the app's source repository."
+  },
+
+  "originalApp": "Based on Grit by shub39",
+  "@originalApp": {
+    "description": "About page entry crediting and linking to the original Grit app."
+  },
+
+  "license": "License",
+  "@license": {
+    "description": "About page entry showing the software license."
+  },
+
   "changelog": "Changelog",
   "@changelog": {
     "description": "Settings entry / title showing the version history."

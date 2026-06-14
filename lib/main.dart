@@ -95,6 +95,9 @@ class _GritAppState extends ConsumerState<GritApp> {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
+          locale: settings.localeCode == null
+              ? null
+              : Locale(settings.localeCode!),
           theme: lightTheme,
           darkTheme: darkTheme,
           themeMode: _themeMode(settings.appTheme),

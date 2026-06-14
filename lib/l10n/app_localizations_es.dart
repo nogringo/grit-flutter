@@ -221,6 +221,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get about => 'Acerca de';
 
   @override
+  String get aboutMotivation =>
+      'Hay muchas apps de tareas y seguimiento de hábitos, pero pocas combinan las funciones y el diseño cuidado de Grit. Esta reescritura en Flutter lleva Grit a una única base de código que funciona en las seis plataformas de Flutter (iOS, Android, web, macOS, Windows y Linux), incluido iOS, que la original no cubre.';
+
+  @override
+  String get sourceCode => 'Código fuente';
+
+  @override
+  String get originalApp => 'Basado en Grit de shub39';
+
+  @override
+  String get license => 'Licencia';
+
+  @override
   String get changelog => 'Registro de cambios';
 
   @override

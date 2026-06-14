@@ -6,7 +6,6 @@ import 'features/habits/ui/analytics_page.dart';
 import 'features/habits/ui/habits_page.dart';
 import 'features/habits/ui/overall_analytics_page.dart';
 import 'features/settings/ui/about_page.dart';
-import 'features/settings/ui/behaviour_page.dart';
 import 'features/settings/ui/look_and_feel_page.dart';
 import 'features/settings/ui/settings_page.dart';
 import 'features/tasks/ui/tasks_page.dart';
@@ -63,10 +62,6 @@ GoRouter createAppRouter({String initialLocation = '/tasks'}) => GoRouter(
                 GoRoute(
                   path: 'look-and-feel',
                   builder: (context, state) => const LookAndFeelPage(),
-                ),
-                GoRoute(
-                  path: 'behaviour',
-                  builder: (context, state) => const BehaviourPage(),
                 ),
                 GoRoute(
                   path: 'about',

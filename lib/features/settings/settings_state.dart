@@ -20,6 +20,7 @@ class SettingsState {
     this.notificationsEnabled = true,
     this.biometricLockEnabled = false,
     this.taskReorderEnabled = true,
+    this.localeCode,
   });
 
   final AppTheme appTheme;
@@ -38,6 +39,9 @@ class SettingsState {
   final bool biometricLockEnabled;
   final bool taskReorderEnabled;
 
+  /// Selected app language code (e.g. 'en'), or null to follow the system.
+  final String? localeCode;
+
   SettingsState copyWith({
     AppTheme? appTheme,
     int? seedColor,
@@ -52,6 +56,8 @@ class SettingsState {
     bool? notificationsEnabled,
     bool? biometricLockEnabled,
     bool? taskReorderEnabled,
+    String? localeCode,
+    bool clearLocale = false,
   }) {
     return SettingsState(
       appTheme: appTheme ?? this.appTheme,
@@ -67,6 +73,7 @@ class SettingsState {
       notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
       biometricLockEnabled: biometricLockEnabled ?? this.biometricLockEnabled,
       taskReorderEnabled: taskReorderEnabled ?? this.taskReorderEnabled,
+      localeCode: clearLocale ? null : (localeCode ?? this.localeCode),
     );
   }
 }

@@ -514,6 +514,30 @@ abstract class AppLocalizations {
   /// **'About'**
   String get about;
 
+  /// Short paragraph on the About page explaining why this app exists.
+  ///
+  /// In en, this message translates to:
+  /// **'There are plenty of todo and habit tracker apps, but few combine the features and clean design of Grit. This Flutter rewrite brings Grit to a single codebase running on all six Flutter platforms (iOS, Android, web, macOS, Windows and Linux), including iOS, which the original does not cover.'**
+  String get aboutMotivation;
+
+  /// About page entry linking to the app's source repository.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get sourceCode;
+
+  /// About page entry crediting and linking to the original Grit app.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on Grit by shub39'**
+  String get originalApp;
+
+  /// About page entry showing the software license.
+  ///
+  /// In en, this message translates to:
+  /// **'License'**
+  String get license;
+
   /// Settings entry / title showing the version history.
   ///
   /// In en, this message translates to:
