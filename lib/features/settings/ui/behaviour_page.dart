@@ -34,8 +34,9 @@ class BehaviourPage extends ConsumerWidget {
               title: l10n.startingDay,
               trailing: Switch(
                 value: settings.startOfWeek == DateTime.sunday,
-                onChanged: (sunday) => controller
-                    .setStartOfWeek(sunday ? DateTime.sunday : DateTime.monday),
+                onChanged: (sunday) => controller.setStartOfWeek(
+                  sunday ? DateTime.sunday : DateTime.monday,
+                ),
               ),
             ),
             SettingsTile(

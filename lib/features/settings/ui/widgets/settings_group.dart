@@ -22,10 +22,9 @@ class SettingsScaffold extends StatelessWidget {
         slivers: [
           SliverAppBar.large(
             title: Text(title),
-            titleTextStyle: Theme.of(context)
-                .textTheme
-                .headlineMedium
-                ?.copyWith(fontWeight: FontWeight.bold),
+            titleTextStyle: Theme.of(
+              context,
+            ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 60),

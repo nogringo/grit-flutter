@@ -37,8 +37,9 @@ class TaskTile extends StatelessWidget {
     final scheme = theme.colorScheme;
     final done = task.status;
 
-    final container =
-        done ? scheme.surfaceContainerHighest : scheme.secondaryContainer;
+    final container = done
+        ? scheme.surfaceContainerHighest
+        : scheme.secondaryContainer;
     final content = done ? scheme.onSurface : scheme.onSecondaryContainer;
 
     return Card(

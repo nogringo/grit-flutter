@@ -63,8 +63,9 @@ class LookAndFeelPage extends ConsumerWidget {
                   : l10n.materialThemeUnavailable,
               trailing: Switch(
                 value: settings.isMaterialYou && _osColorsSupported,
-                onChanged:
-                    _osColorsSupported ? controller.setMaterialYou : null,
+                onChanged: _osColorsSupported
+                    ? controller.setMaterialYou
+                    : null,
               ),
             ),
             SettingsTile(

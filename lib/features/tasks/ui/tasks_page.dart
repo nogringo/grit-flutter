@@ -66,17 +66,17 @@ class TasksPage extends ConsumerWidget {
           // Show the label only when the current category is empty (or on
           // wide screens), like Grit; otherwise show an icon-only FAB.
           : (state.currentTasks.isEmpty ||
-                    MediaQuery.of(context).size.width >= 600)
-              ? FloatingActionButton.extended(
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.addTask),
-                  onPressed: () => _addTask(context, state, controller),
-                )
-              : FloatingActionButton(
-                  tooltip: l10n.addTask,
-                  onPressed: () => _addTask(context, state, controller),
-                  child: const Icon(Icons.add),
-                ),
+                MediaQuery.of(context).size.width >= 600)
+          ? FloatingActionButton.extended(
+              icon: const Icon(Icons.add),
+              label: Text(l10n.addTask),
+              onPressed: () => _addTask(context, state, controller),
+            )
+          : FloatingActionButton(
+              tooltip: l10n.addTask,
+              onPressed: () => _addTask(context, state, controller),
+              child: const Icon(Icons.add),
+            ),
       body: state.loading
           ? const Center(child: CircularProgressIndicator())
           : Column(
@@ -271,8 +271,9 @@ class _TaskListView extends StatelessWidget {
               // In reorder mode the card is for dragging only.
               onToggle: state.editMode
                   ? () {}
-                  : () =>
-                      controller.upsertTask(task.copyWith(status: !task.status)),
+                  : () => controller.upsertTask(
+                      task.copyWith(status: !task.status),
+                    ),
               onEdit: state.editMode ? () {} : () => edit(task),
               // The drag handle fades in/out with the reorder mode (no slide).
               trailing: AnimatedSwitcher(
@@ -304,8 +305,9 @@ class _TaskListView extends StatelessWidget {
               task: completed[i],
               is24Hour: state.is24Hour,
               borderRadius: _groupedRadius(i, completed.length),
-              onToggle: () => controller
-                  .upsertTask(completed[i].copyWith(status: !completed[i].status)),
+              onToggle: () => controller.upsertTask(
+                completed[i].copyWith(status: !completed[i].status),
+              ),
               onEdit: () => edit(completed[i]),
             ),
         ],
