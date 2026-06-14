@@ -35,6 +35,17 @@ jobs:
       - name: Generate code (drift)
         run: dart run build_runner build --delete-conflicting-outputs
 
+      - name: Prepare drift web assets
+        # Download the sqlite3.wasm that matches the resolved sqlite3 version
+        # and (re)compile the drift worker, so the web binaries can never drift
+        # out of sync with the packages.
+        run: |
+          SQLITE3_VERSION=$(awk '/^  sqlite3:/{f=1} f&&/version:/{gsub(/[" ]/,"",$2); print $2; exit}' pubspec.lock)
+          echo "Using sqlite3 $SQLITE3_VERSION"
+          curl -sSL --fail -o web/sqlite3.wasm \
+            "https://github.com/simolus3/sqlite3.dart/releases/download/sqlite3-${SQLITE3_VERSION}/sqlite3.wasm"
+          dart compile js -O2 -o web/drift_worker.dart.js web/drift_worker.dart
+
       - name: Build web
         # base-href must match the GitHub Pages sub-path (the repo name) so
         # assets resolve at https://<user>.github.io/<repo>/.
