@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/models/habit.dart';
 import '../../../core/time/time_utils.dart';
+import '../../../core/widgets/adaptive_modal.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// Bottom sheet to create or edit a habit: title, description, time of day,
@@ -30,11 +31,9 @@ class HabitUpsertSheet extends StatefulWidget {
     required ValueChanged<Habit> onUpsert,
     VoidCallback? onDelete,
   }) {
-    return showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => HabitUpsertSheet(
+    return showAdaptiveModal<void>(
+      context,
+      child: HabitUpsertSheet(
         habit: habit,
         isEdit: isEdit,
         is24Hr: is24Hr,
@@ -105,107 +104,94 @@ class _HabitUpsertSheetState extends State<HabitUpsertSheet> {
       Localizations.localeOf(context).toString(),
     );
 
-    return Padding(
-      padding: EdgeInsets.only(
-        left: 16,
-        right: 16,
-        top: 8,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 16,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    widget.isEdit ? l10n.editHabit : l10n.addHabit,
-                    style: theme.textTheme.titleLarge,
-                  ),
-                ),
-                if (widget.isEdit && widget.onDelete != null)
-                  IconButton(
-                    icon: const Icon(Icons.delete_outline),
-                    tooltip: l10n.delete,
-                    onPressed: () {
-                      widget.onDelete!();
-                      Navigator.of(context).pop();
-                    },
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _title,
-              autofocus: !widget.isEdit,
-              maxLength: _maxTitle,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                labelText: l10n.title,
-                border: const OutlineInputBorder(),
-              ),
-              onChanged: (_) => setState(() {}),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _description,
-              maxLines: 2,
-              minLines: 1,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                labelText: l10n.description,
-                border: const OutlineInputBorder(),
+            Expanded(
+              child: Text(
+                widget.isEdit ? l10n.editHabit : l10n.addHabit,
+                style: theme.textTheme.titleLarge,
               ),
             ),
-            const SizedBox(height: 12),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.schedule),
-              title: Text(l10n.selectTime),
-              trailing: Text(
-                formatTimeOfDay(_time, is24Hr: widget.is24Hr),
-                style: theme.textTheme.titleMedium,
+            if (widget.isEdit && widget.onDelete != null)
+              IconButton(
+                icon: const Icon(Icons.delete_outline),
+                tooltip: l10n.delete,
+                onPressed: () {
+                  widget.onDelete!();
+                  Navigator.of(context).pop();
+                },
               ),
-              onTap: _pickTime,
-            ),
-            const SizedBox(height: 8),
-            Text(l10n.selectDays, style: theme.textTheme.labelLarge),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 6,
-              children: [
-                for (var wd = 1; wd <= 7; wd++)
-                  FilterChip(
-                    label: Text(weekdayLabels[wd - 1]),
-                    selected: _days.contains(wd),
-                    onSelected: (sel) => setState(() {
-                      if (sel) {
-                        _days.add(wd);
-                      } else {
-                        _days.remove(wd);
-                      }
-                    }),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              value: _reminder,
-              onChanged: (v) => setState(() => _reminder = v),
-              title: Text(l10n.addReminder),
-              subtitle: Text(l10n.addReminderDesc),
-            ),
-            const SizedBox(height: 8),
-            FilledButton(
-              onPressed: canSave ? _save : null,
-              child: Text(l10n.save),
-            ),
           ],
         ),
-      ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: _title,
+          autofocus: !widget.isEdit,
+          maxLength: _maxTitle,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            labelText: l10n.title,
+            border: const OutlineInputBorder(),
+          ),
+          onChanged: (_) => setState(() {}),
+        ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: _description,
+          maxLines: 2,
+          minLines: 1,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            labelText: l10n.description,
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        const SizedBox(height: 12),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.schedule),
+          title: Text(l10n.selectTime),
+          trailing: Text(
+            formatTimeOfDay(_time, is24Hr: widget.is24Hr),
+            style: theme.textTheme.titleMedium,
+          ),
+          onTap: _pickTime,
+        ),
+        const SizedBox(height: 8),
+        Text(l10n.selectDays, style: theme.textTheme.labelLarge),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 6,
+          children: [
+            for (var wd = 1; wd <= 7; wd++)
+              FilterChip(
+                label: Text(weekdayLabels[wd - 1]),
+                selected: _days.contains(wd),
+                onSelected: (sel) => setState(() {
+                  if (sel) {
+                    _days.add(wd);
+                  } else {
+                    _days.remove(wd);
+                  }
+                }),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: _reminder,
+          onChanged: (v) => setState(() => _reminder = v),
+          title: Text(l10n.addReminder),
+          subtitle: Text(l10n.addReminderDesc),
+        ),
+        const SizedBox(height: 8),
+        FilledButton(onPressed: canSave ? _save : null, child: Text(l10n.save)),
+      ],
     );
   }
 }

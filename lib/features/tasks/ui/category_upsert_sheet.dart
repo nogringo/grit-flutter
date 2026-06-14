@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/models/category.dart';
+import '../../../core/widgets/adaptive_modal.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// Bottom sheet to create or rename a category. Returns the upserted
@@ -23,11 +24,9 @@ class CategoryUpsertSheet extends StatefulWidget {
     required bool isEdit,
     required ValueChanged<Category> onUpsert,
   }) {
-    return showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => CategoryUpsertSheet(
+    return showAdaptiveModal<void>(
+      context,
+      child: CategoryUpsertSheet(
         category: category,
         isEdit: isEdit,
         onUpsert: onUpsert,
@@ -62,37 +61,29 @@ class _CategoryUpsertSheetState extends State<CategoryUpsertSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Padding(
-      padding: EdgeInsets.only(
-        left: 16,
-        right: 16,
-        top: 8,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 16,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            widget.isEdit ? l10n.editCategories : l10n.addCategory,
-            style: Theme.of(context).textTheme.titleLarge,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          widget.isEdit ? l10n.editCategories : l10n.addCategory,
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: 16),
+        TextField(
+          controller: _controller,
+          autofocus: true,
+          maxLength: _maxLength,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(
+            labelText: l10n.title,
+            border: const OutlineInputBorder(),
           ),
-          const SizedBox(height: 16),
-          TextField(
-            controller: _controller,
-            autofocus: true,
-            maxLength: _maxLength,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: InputDecoration(
-              labelText: l10n.title,
-              border: const OutlineInputBorder(),
-            ),
-            onSubmitted: (_) => _save(),
-          ),
-          const SizedBox(height: 8),
-          FilledButton(onPressed: _save, child: Text(l10n.save)),
-        ],
-      ),
+          onSubmitted: (_) => _save(),
+        ),
+        const SizedBox(height: 8),
+        FilledButton(onPressed: _save, child: Text(l10n.save)),
+      ],
     );
   }
 }
