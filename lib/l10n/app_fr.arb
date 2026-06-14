@@ -23,6 +23,7 @@
   "deleteCategory": "Êtes-vous sûr ? Toutes les tâches dans cette catégorie seront supprimées",
   "selectTime": "Sélectionnez l'heure",
   "selectDays": "Sélectionner des jours",
+  "invalidDateTime": "Le moment choisi est révolu",
   "addReminder": "Ajouter un rappel",
   "addReminderDesc": "Recevoir une notification de rappel les jours sélectionnés",
   "reorderTasks": "Réorganiser les tâches",

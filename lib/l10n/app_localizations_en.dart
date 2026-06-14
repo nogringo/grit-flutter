@@ -84,6 +84,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addReminder => 'Add Reminder';
 
   @override
+  String get invalidDateTime => 'Time selected is in the past';
+
+  @override
   String get addReminderDesc =>
       'Receive a notification reminder on selected days';
 

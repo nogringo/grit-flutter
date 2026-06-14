@@ -135,7 +135,8 @@ class _HabitUpsertSheetState extends State<HabitUpsertSheet> {
           textCapitalization: TextCapitalization.sentences,
           decoration: InputDecoration(
             labelText: l10n.title,
-            border: const OutlineInputBorder(),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+            counterText: '',
           ),
           onChanged: (_) => setState(() {}),
         ),
@@ -147,7 +148,7 @@ class _HabitUpsertSheetState extends State<HabitUpsertSheet> {
           textCapitalization: TextCapitalization.sentences,
           decoration: InputDecoration(
             labelText: l10n.description,
-            border: const OutlineInputBorder(),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           ),
         ),
         const SizedBox(height: 12),

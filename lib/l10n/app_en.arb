@@ -121,6 +121,11 @@
     "description": "Label of the toggle/button enabling a notification reminder."
   },
 
+  "invalidDateTime": "Time selected is in the past",
+  "@invalidDateTime": {
+    "description": "Validation message shown when a reminder is set to a past date/time."
+  },
+
   "addReminderDesc": "Receive a notification reminder on selected days",
   "@addReminderDesc": {
     "description": "Supporting text under the Add Reminder toggle explaining what it does."

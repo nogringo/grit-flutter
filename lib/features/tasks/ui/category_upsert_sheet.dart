@@ -77,7 +77,8 @@ class _CategoryUpsertSheetState extends State<CategoryUpsertSheet> {
           textCapitalization: TextCapitalization.sentences,
           decoration: InputDecoration(
             labelText: l10n.title,
-            border: const OutlineInputBorder(),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+            counterText: '',
           ),
           onSubmitted: (_) => _save(),
         ),

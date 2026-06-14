@@ -244,6 +244,12 @@ abstract class AppLocalizations {
   /// **'Add Reminder'**
   String get addReminder;
 
+  /// Validation message shown when a reminder is set to a past date/time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time selected is in the past'**
+  String get invalidDateTime;
+
   /// Supporting text under the Add Reminder toggle explaining what it does.
   ///
   /// In en, this message translates to:

@@ -84,6 +84,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get addReminder => 'Ajouter un rappel';
 
   @override
+  String get invalidDateTime => 'Le moment choisi est révolu';
+
+  @override
   String get addReminderDesc =>
       'Recevoir une notification de rappel les jours sélectionnés';
 

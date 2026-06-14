@@ -4,6 +4,7 @@ import '../../../core/models/category.dart';
 import '../../../core/models/task.dart';
 import '../../../core/time/time_utils.dart';
 import '../../../core/widgets/adaptive_modal.dart';
+import '../../../core/widgets/grit_choice_chip.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// Bottom sheet to create or edit a task: title, category and an optional
@@ -92,9 +93,12 @@ class _TaskUpsertSheetState extends State<TaskUpsertSheet> {
     });
   }
 
+  bool get _reminderValid =>
+      _reminder == null || _reminder!.isAfter(DateTime.now());
+
   void _save() {
     final title = _controller.text.trim();
-    if (title.isEmpty) return;
+    if (title.isEmpty || !_reminderValid) return;
     widget.onUpsert(
       widget.task.copyWith(
         title: title,
@@ -110,30 +114,54 @@ class _TaskUpsertSheetState extends State<TaskUpsertSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final canSave = _controller.text.trim().isNotEmpty && _reminderValid;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                widget.isEdit ? l10n.editTask : l10n.addTask,
-                style: theme.textTheme.titleLarge,
-              ),
+        // Header: pill badge + bold title, like Grit.
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: scheme.primaryContainer,
+              shape: BoxShape.circle,
             ),
-            if (widget.isEdit && widget.onDelete != null)
-              IconButton(
-                icon: const Icon(Icons.delete_outline),
-                tooltip: l10n.delete,
-                onPressed: () {
-                  widget.onDelete!();
-                  Navigator.of(context).pop();
-                },
+            child: Icon(
+              widget.isEdit ? Icons.edit : Icons.add,
+              color: scheme.onPrimaryContainer,
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          widget.isEdit ? l10n.editTask : l10n.addTask,
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 16),
+
+        // Category picker (always shown).
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final c in widget.categories)
+              GritChoiceChip(
+                label: c.name,
+                selected: _categoryId == c.id,
+                onSelected: () => setState(() => _categoryId = c.id),
               ),
           ],
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
+
+        // Title.
         TextField(
           controller: _controller,
           autofocus: true,
@@ -142,45 +170,73 @@ class _TaskUpsertSheetState extends State<TaskUpsertSheet> {
           minLines: 1,
           textCapitalization: TextCapitalization.sentences,
           decoration: InputDecoration(
-            labelText: l10n.title,
-            border: const OutlineInputBorder(),
+            hintText: l10n.addTask,
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+            counterText: '',
           ),
-        ),
-        const SizedBox(height: 8),
-        if (widget.categories.length > 1)
-          DropdownButtonFormField<int>(
-            initialValue: _categoryId,
-            decoration: const InputDecoration(border: OutlineInputBorder()),
-            items: [
-              for (final c in widget.categories)
-                DropdownMenuItem(value: c.id, child: Text(c.name)),
-            ],
-            onChanged: (v) => setState(() => _categoryId = v ?? _categoryId),
-          ),
-        const SizedBox(height: 8),
-        Row(
-          children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                icon: const Icon(Icons.notifications_outlined),
-                label: Text(
-                  _reminder == null
-                      ? l10n.addReminder
-                      : '${formatDate(_reminder!)} · '
-                            '${formatTime(_reminder!, is24Hr: widget.is24Hour)}',
-                ),
-                onPressed: _pickReminder,
-              ),
-            ),
-            if (_reminder != null)
-              IconButton(
-                icon: const Icon(Icons.clear),
-                onPressed: () => setState(() => _reminder = null),
-              ),
-          ],
+          onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 12),
-        FilledButton(onPressed: _save, child: Text(l10n.save)),
+
+        // Reminder: a tonal card with a switch, like Grit.
+        Material(
+          color: scheme.surfaceContainerHigh,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: SwitchListTile(
+            contentPadding: const EdgeInsets.only(left: 16, right: 8),
+            secondary: const Icon(Icons.alarm),
+            title: Text(l10n.addReminder),
+            subtitle: _reminder == null
+                ? null
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${formatDate(_reminder!)} · '
+                        '${formatTime(_reminder!, is24Hr: widget.is24Hour)}',
+                      ),
+                      if (!_reminderValid)
+                        Text(
+                          l10n.invalidDateTime,
+                          style: TextStyle(color: scheme.error),
+                        ),
+                    ],
+                  ),
+            value: _reminder != null,
+            onChanged: (checked) async {
+              if (checked) {
+                await _pickReminder();
+              } else {
+                setState(() => _reminder = null);
+              }
+            },
+          ),
+        ),
+        const SizedBox(height: 16),
+
+        // Actions: delete (edit only) + save.
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            if (widget.isEdit && widget.onDelete != null) ...[
+              OutlinedButton(
+                onPressed: () {
+                  widget.onDelete!();
+                  Navigator.of(context).pop();
+                },
+                child: Text(l10n.delete),
+              ),
+              const SizedBox(width: 8),
+            ],
+            FilledButton(
+              onPressed: canSave ? _save : null,
+              child: Text(widget.isEdit ? l10n.save : l10n.addTask),
+            ),
+          ],
+        ),
       ],
     );
   }
