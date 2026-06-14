@@ -95,39 +95,101 @@ class _HabitUpsertSheetState extends State<HabitUpsertSheet> {
     Navigator.of(context).pop();
   }
 
+  Widget _tonalCard({required BorderRadius radius, required Widget child}) {
+    return Material(
+      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: radius),
+      child: child,
+    );
+  }
+
+  Widget _dayToggle(int weekday, String letter) {
+    final scheme = Theme.of(context).colorScheme;
+    final selected = _days.contains(weekday);
+    // Don't allow removing the last remaining day, like Grit.
+    final locked = selected && _days.length == 1;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2),
+      child: Material(
+        color: selected ? scheme.primary : scheme.secondaryContainer,
+        clipBehavior: Clip.antiAlias,
+        // Selected is squarer, unselected is a pill, like Grit's ToggleButton.
+        shape: selected
+            ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))
+            : const StadiumBorder(),
+        child: InkWell(
+          onTap: locked
+              ? null
+              : () => setState(() {
+                  if (selected) {
+                    _days.remove(weekday);
+                  } else {
+                    _days.add(weekday);
+                  }
+                }),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: Center(
+              child: Text(
+                letter,
+                style: TextStyle(
+                  color: selected
+                      ? scheme.onPrimary
+                      : scheme.onSecondaryContainer,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final canSave = _title.text.trim().isNotEmpty && _days.isNotEmpty;
     final weekdayLabels = shortWeekdayNames(
       Localizations.localeOf(context).toString(),
     );
 
+    const outer = Radius.circular(16);
+    const inner = Radius.circular(4);
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                widget.isEdit ? l10n.editHabit : l10n.addHabit,
-                style: theme.textTheme.titleLarge,
-              ),
+        // Header: pill badge + bold title, like Grit.
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: scheme.primaryContainer,
+              shape: BoxShape.circle,
             ),
-            if (widget.isEdit && widget.onDelete != null)
-              IconButton(
-                icon: const Icon(Icons.delete_outline),
-                tooltip: l10n.delete,
-                onPressed: () {
-                  widget.onDelete!();
-                  Navigator.of(context).pop();
-                },
-              ),
-          ],
+            child: Icon(
+              widget.isEdit ? Icons.edit : Icons.add,
+              color: scheme.onPrimaryContainer,
+            ),
+          ),
         ),
         const SizedBox(height: 8),
+        Text(
+          widget.isEdit ? l10n.editHabit : l10n.addHabit,
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 16),
+
+        // Title.
         TextField(
           controller: _title,
           autofocus: !widget.isEdit,
@@ -141,6 +203,8 @@ class _HabitUpsertSheetState extends State<HabitUpsertSheet> {
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 8),
+
+        // Description.
         TextField(
           controller: _description,
           maxLines: 2,
@@ -151,47 +215,75 @@ class _HabitUpsertSheetState extends State<HabitUpsertSheet> {
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           ),
         ),
-        const SizedBox(height: 12),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.schedule),
-          title: Text(l10n.selectTime),
-          trailing: Text(
-            formatTimeOfDay(_time, is24Hr: widget.is24Hr),
-            style: theme.textTheme.titleMedium,
+        const SizedBox(height: 16),
+
+        // Connected tonal cards: days, reminder, time (like Grit).
+        _tonalCard(
+          radius: const BorderRadius.vertical(top: outer, bottom: inner),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.selectDays, style: theme.textTheme.labelLarge),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    for (var wd = 1; wd <= 7; wd++)
+                      Expanded(child: _dayToggle(wd, weekdayLabels[wd - 1][0])),
+                  ],
+                ),
+              ],
+            ),
           ),
-          onTap: _pickTime,
         ),
-        const SizedBox(height: 8),
-        Text(l10n.selectDays, style: theme.textTheme.labelLarge),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 6,
+        const SizedBox(height: 2),
+        _tonalCard(
+          radius: const BorderRadius.all(inner),
+          child: SwitchListTile(
+            contentPadding: const EdgeInsets.only(left: 16, right: 8),
+            secondary: const Icon(Icons.alarm),
+            title: Text(l10n.addReminder),
+            subtitle: Text(l10n.addReminderDesc),
+            value: _reminder,
+            onChanged: (v) => setState(() => _reminder = v),
+          ),
+        ),
+        const SizedBox(height: 2),
+        _tonalCard(
+          radius: const BorderRadius.vertical(top: inner, bottom: outer),
+          child: ListTile(
+            leading: const Icon(Icons.schedule),
+            title: Text(l10n.selectTime),
+            trailing: Text(
+              formatTimeOfDay(_time, is24Hr: widget.is24Hr),
+              style: theme.textTheme.titleMedium,
+            ),
+            onTap: _pickTime,
+          ),
+        ),
+        const SizedBox(height: 16),
+
+        // Actions: delete (edit only) + save.
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            for (var wd = 1; wd <= 7; wd++)
-              FilterChip(
-                label: Text(weekdayLabels[wd - 1]),
-                selected: _days.contains(wd),
-                onSelected: (sel) => setState(() {
-                  if (sel) {
-                    _days.add(wd);
-                  } else {
-                    _days.remove(wd);
-                  }
-                }),
+            if (widget.isEdit && widget.onDelete != null) ...[
+              OutlinedButton(
+                onPressed: () {
+                  widget.onDelete!();
+                  Navigator.of(context).pop();
+                },
+                child: Text(l10n.delete),
               ),
+              const SizedBox(width: 8),
+            ],
+            FilledButton(
+              onPressed: canSave ? _save : null,
+              child: Text(widget.isEdit ? l10n.save : l10n.addHabit),
+            ),
           ],
         ),
-        const SizedBox(height: 8),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          value: _reminder,
-          onChanged: (v) => setState(() => _reminder = v),
-          title: Text(l10n.addReminder),
-          subtitle: Text(l10n.addReminderDesc),
-        ),
-        const SizedBox(height: 8),
-        FilledButton(onPressed: canSave ? _save : null, child: Text(l10n.save)),
       ],
     );
   }

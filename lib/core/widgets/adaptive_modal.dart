@@ -9,11 +9,17 @@ import 'package:flutter/material.dart';
 /// scrollable Dialog for desktop).
 Future<T?> showAdaptiveModal<T>(BuildContext context, {required Widget child}) {
   final wide = MediaQuery.of(context).size.width >= 600;
+  // Use the plain surface as the modal background so the tonal cards inside
+  // (surfaceContainerHigh) stand out, like they do on the settings page. The
+  // M3 defaults (Dialog = surfaceContainerHigh, sheet = surfaceContainerLow)
+  // would otherwise blend with those cards.
+  final surface = Theme.of(context).colorScheme.surface;
 
   if (wide) {
     return showDialog<T>(
       context: context,
       builder: (ctx) => Dialog(
+        backgroundColor: surface,
         clipBehavior: Clip.antiAlias,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 460, maxHeight: 660),
@@ -30,6 +36,7 @@ Future<T?> showAdaptiveModal<T>(BuildContext context, {required Widget child}) {
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
+    backgroundColor: surface,
     builder: (ctx) => Padding(
       padding: EdgeInsets.only(
         left: 16,
