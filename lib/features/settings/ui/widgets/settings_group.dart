@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 /// Settings UI primitives styled like the original Grit: a large title app bar
 /// and rows rendered as connected tonal cards (surfaceContainerHigh, 16dp outer
@@ -21,6 +22,21 @@ class SettingsScaffold extends StatelessWidget {
       body: CustomScrollView(
         slivers: [
           SliverAppBar.large(
+            // On sub-pages the back arrow sits on a filled tonal circle, like
+            // Grit's FilledTonalIconButton; the root settings tab has nothing
+            // to pop, so no leading button is shown.
+            automaticallyImplyLeading: false,
+            leading: context.canPop()
+                ? Align(
+                    child: IconButton.filledTonal(
+                      onPressed: () => context.pop(),
+                      icon: const Icon(Icons.arrow_back),
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).backButtonTooltip,
+                    ),
+                  )
+                : null,
             title: Text(title),
             titleTextStyle: Theme.of(
               context,

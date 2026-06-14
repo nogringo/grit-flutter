@@ -67,54 +67,6 @@ class LookAndFeelPage extends ConsumerWidget {
                     : null,
               ),
             ),
-            SettingsTile(
-              icon: Icons.colorize_outlined,
-              title: l10n.selectSeed,
-              subtitle: l10n.selectSeedDesc,
-              enabled: !dynamicLocked,
-              trailing: CircleAvatar(
-                backgroundColor: Color(settings.seedColor),
-                radius: 14,
-              ),
-              onTap: dynamicLocked
-                  ? null
-                  : () => _pickSeedColor(context, ref, settings.seedColor),
-            ),
-            _SelectorTile(
-              icon: Icons.style_outlined,
-              title: l10n.paletteStyle,
-              subtitle: paletteStyleLabel(settings.paletteStyle),
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final p in PaletteStyle.values)
-                    Builder(
-                      builder: (context) {
-                        final scheme = ThemeBuilder.schemeFor(
-                          seedColor: settings.seedColor,
-                          paletteStyle: p,
-                          brightness: Theme.of(context).brightness,
-                        );
-                        return PaletteCircle(
-                          selected: settings.paletteStyle == p,
-                          onTap: () => controller.setPaletteStyle(p),
-                          overlayColor: scheme.primary,
-                          checkColor: scheme.onPrimary,
-                          colors: [
-                            scheme.primary,
-                            scheme.primaryContainer,
-                            scheme.secondary,
-                            scheme.secondaryContainer,
-                            scheme.tertiary,
-                            scheme.tertiaryContainer,
-                          ],
-                        );
-                      },
-                    ),
-                ],
-              ),
-            ),
             _SelectorTile(
               icon: Icons.font_download_outlined,
               title: l10n.font,
@@ -132,14 +84,62 @@ class LookAndFeelPage extends ConsumerWidget {
                 ],
               ),
             ),
-            SettingsTile(
-              title: l10n.useAmoled,
-              subtitle: l10n.useAmoledDesc,
-              trailing: Switch(
-                value: settings.isAmoled,
-                onChanged: controller.setAmoled,
+            // When Material You drives the colors from the OS, the manual color
+            // options are hidden, like Grit.
+            if (!dynamicLocked) ...[
+              SettingsTile(
+                title: l10n.useAmoled,
+                subtitle: l10n.useAmoledDesc,
+                trailing: Switch(
+                  value: settings.isAmoled,
+                  onChanged: controller.setAmoled,
+                ),
               ),
-            ),
+              SettingsTile(
+                title: l10n.selectSeed,
+                subtitle: l10n.selectSeedDesc,
+                trailing: CircleAvatar(
+                  backgroundColor: Color(settings.seedColor),
+                  radius: 14,
+                ),
+                onTap: () => _pickSeedColor(context, ref, settings.seedColor),
+              ),
+              _SelectorTile(
+                icon: Icons.style_outlined,
+                title: l10n.paletteStyle,
+                subtitle: paletteStyleLabel(settings.paletteStyle),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final p in PaletteStyle.values)
+                      Builder(
+                        builder: (context) {
+                          final scheme = ThemeBuilder.schemeFor(
+                            seedColor: settings.seedColor,
+                            paletteStyle: p,
+                            brightness: Theme.of(context).brightness,
+                          );
+                          return PaletteCircle(
+                            selected: settings.paletteStyle == p,
+                            onTap: () => controller.setPaletteStyle(p),
+                            overlayColor: scheme.primary,
+                            checkColor: scheme.onPrimary,
+                            colors: [
+                              scheme.primary,
+                              scheme.primaryContainer,
+                              scheme.secondary,
+                              scheme.secondaryContainer,
+                              scheme.tertiary,
+                              scheme.tertiaryContainer,
+                            ],
+                          );
+                        },
+                      ),
+                  ],
+                ),
+              ),
+            ],
           ],
         ),
       ],
