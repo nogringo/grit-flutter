@@ -74,5 +74,16 @@
   "license": "Licencia",
   "about": "Acerca de",
   "changelog": "Registro de cambios",
-  "version": "Versión"
+  "version": "Versión",
+  "backup": "Copia de Seguridad",
+  "backupDesc": "Exporta o restaura tus tareas y hábitos",
+  "export": "Exportar datos",
+  "exportDesc": "Todos los datos exportados a Descargas/Grit",
+  "restore": "Restaurar",
+  "restoreDesc": "Restaura tareas y hábitos desde el archivo seleccionado",
+  "restoreWarning": "¿Restaurar desde el archivo seleccionado? La copia se combinará con tus datos actuales.",
+  "exportDone": "Copia exportada",
+  "restoreDone": "Copia restaurada",
+  "restoreInvalid": "No se pudo restaurar: archivo no válido",
+  "restoreSchemaMismatch": "No se pudo restaurar: versión de copia incompatible"
 }

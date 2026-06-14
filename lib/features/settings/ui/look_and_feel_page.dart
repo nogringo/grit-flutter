@@ -56,7 +56,6 @@ class LookAndFeelPage extends ConsumerWidget {
               ),
             ),
             SettingsTile(
-              icon: Icons.auto_awesome,
               title: l10n.materialTheme,
               subtitle: _osColorsSupported
                   ? l10n.materialThemeDesc
@@ -134,7 +133,6 @@ class LookAndFeelPage extends ConsumerWidget {
               ),
             ),
             SettingsTile(
-              icon: Icons.dark_mode_outlined,
               title: l10n.useAmoled,
               subtitle: l10n.useAmoledDesc,
               trailing: Switch(

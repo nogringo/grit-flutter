@@ -544,6 +544,72 @@ abstract class AppLocalizations {
   /// **'Changelog'**
   String get changelog;
 
+  /// Settings entry / page title for exporting and restoring data.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backup;
+
+  /// Supporting text under the Backup settings entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Export or Restore your tasks and habits'**
+  String get backupDesc;
+
+  /// Action that saves a backup file.
+  ///
+  /// In en, this message translates to:
+  /// **'Export data'**
+  String get export;
+
+  /// Supporting text under the Export action.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose directory to export data'**
+  String get exportDesc;
+
+  /// Action that restores data from a backup file.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// Supporting text under the Restore action.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore tasks and habits from selected file'**
+  String get restoreDesc;
+
+  /// Confirmation message before restoring a backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from the selected file? The backup will be merged into your current data.'**
+  String get restoreWarning;
+
+  /// Snackbar shown after a successful export.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup exported'**
+  String get exportDone;
+
+  /// Snackbar shown after a successful restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get restoreDone;
+
+  /// Snackbar shown when the chosen backup file cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not restore: the file is invalid'**
+  String get restoreInvalid;
+
+  /// Snackbar shown when the backup's schema version does not match.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not restore: incompatible backup version'**
+  String get restoreSchemaMismatch;
+
   /// Label for the app version number shown on the About page.
   ///
   /// In en, this message translates to:

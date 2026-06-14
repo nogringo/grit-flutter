@@ -371,6 +371,51 @@
     "description": "Settings entry / title showing the version history."
   },
 
+  "backup": "Backup",
+  "@backup": {
+    "description": "Settings entry / page title for exporting and restoring data."
+  },
+  "backupDesc": "Export or Restore your tasks and habits",
+  "@backupDesc": {
+    "description": "Supporting text under the Backup settings entry."
+  },
+  "export": "Export data",
+  "@export": {
+    "description": "Action that saves a backup file."
+  },
+  "exportDesc": "Choose directory to export data",
+  "@exportDesc": {
+    "description": "Supporting text under the Export action."
+  },
+  "restore": "Restore",
+  "@restore": {
+    "description": "Action that restores data from a backup file."
+  },
+  "restoreDesc": "Restore tasks and habits from selected file",
+  "@restoreDesc": {
+    "description": "Supporting text under the Restore action."
+  },
+  "restoreWarning": "Restore from the selected file? The backup will be merged into your current data.",
+  "@restoreWarning": {
+    "description": "Confirmation message before restoring a backup."
+  },
+  "exportDone": "Backup exported",
+  "@exportDone": {
+    "description": "Snackbar shown after a successful export."
+  },
+  "restoreDone": "Backup restored",
+  "@restoreDone": {
+    "description": "Snackbar shown after a successful restore."
+  },
+  "restoreInvalid": "Could not restore: the file is invalid",
+  "@restoreInvalid": {
+    "description": "Snackbar shown when the chosen backup file cannot be read."
+  },
+  "restoreSchemaMismatch": "Could not restore: incompatible backup version",
+  "@restoreSchemaMismatch": {
+    "description": "Snackbar shown when the backup's schema version does not match."
+  },
+
   "version": "Version",
   "@version": {
     "description": "Label for the app version number shown on the About page."

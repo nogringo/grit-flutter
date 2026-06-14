@@ -236,5 +236,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changelog => 'Changelog';
 
   @override
+  String get backup => 'Backup';
+
+  @override
+  String get backupDesc => 'Export or Restore your tasks and habits';
+
+  @override
+  String get export => 'Export data';
+
+  @override
+  String get exportDesc => 'Choose directory to export data';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get restoreDesc => 'Restore tasks and habits from selected file';
+
+  @override
+  String get restoreWarning =>
+      'Restore from the selected file? The backup will be merged into your current data.';
+
+  @override
+  String get exportDone => 'Backup exported';
+
+  @override
+  String get restoreDone => 'Backup restored';
+
+  @override
+  String get restoreInvalid => 'Could not restore: the file is invalid';
+
+  @override
+  String get restoreSchemaMismatch =>
+      'Could not restore: incompatible backup version';
+
+  @override
   String get version => 'Version';
 }

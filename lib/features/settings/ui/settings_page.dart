@@ -44,7 +44,6 @@ class SettingsPage extends ConsumerWidget {
         SettingsGroup(
           children: [
             SettingsTile(
-              icon: Icons.schedule,
               title: l10n.use24Hr,
               subtitle: l10n.use24HrDesc,
               trailing: Switch(
@@ -53,7 +52,6 @@ class SettingsPage extends ConsumerWidget {
               ),
             ),
             SettingsTile(
-              icon: Icons.calendar_view_week,
               title: l10n.startingDay,
               trailing: Switch(
                 value: settings.startOfWeek == DateTime.sunday,
@@ -63,7 +61,6 @@ class SettingsPage extends ConsumerWidget {
               ),
             ),
             SettingsTile(
-              icon: Icons.home_outlined,
               title: l10n.showHabits,
               subtitle: l10n.showHabitsDesc,
               trailing: Switch(
@@ -80,18 +77,25 @@ class SettingsPage extends ConsumerWidget {
         SettingsGroup(
           children: [
             SettingsTile(
-              icon: Icons.palette_outlined,
+              icon: Icons.palette,
               title: l10n.lookAndFeel,
               subtitle: l10n.lookAndFeelDesc,
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () => context.go('/settings/look-and-feel'),
+            ),
+            SettingsTile(
+              icon: Icons.download,
+              title: l10n.backup,
+              subtitle: l10n.backupDesc,
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () => context.go('/settings/backup'),
             ),
             FutureBuilder<PackageInfo>(
               future: PackageInfo.fromPlatform(),
               builder: (context, snapshot) {
                 final info = snapshot.data;
                 return SettingsTile(
-                  icon: Icons.info_outline,
+                  icon: Icons.info,
                   title: l10n.about,
                   subtitle: info?.version,
                   trailing: const Icon(Icons.arrow_forward_ios),

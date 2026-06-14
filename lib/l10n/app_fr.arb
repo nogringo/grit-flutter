@@ -74,5 +74,16 @@
   "license": "Licence",
   "about": "À propos",
   "changelog": "Journal des modifications",
-  "version": "Version"
+  "version": "Version",
+  "backup": "Sauvegarde",
+  "backupDesc": "Exporter ou Restaurer vos tâches et routines",
+  "export": "Exporter les données",
+  "exportDesc": "Choisissez un dossier pour exporter les données",
+  "restore": "Restaurer",
+  "restoreDesc": "Restaurer les tâches et routines depuis le fichier sélectionné",
+  "restoreWarning": "Restaurer depuis le fichier sélectionné ? La sauvegarde sera fusionnée avec vos données actuelles.",
+  "exportDone": "Sauvegarde exportée",
+  "restoreDone": "Sauvegarde restaurée",
+  "restoreInvalid": "Restauration impossible : fichier invalide",
+  "restoreSchemaMismatch": "Restauration impossible : version de sauvegarde incompatible"
 }

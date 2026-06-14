@@ -239,5 +239,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String get changelog => 'Journal des modifications';
 
   @override
+  String get backup => 'Sauvegarde';
+
+  @override
+  String get backupDesc => 'Exporter ou Restaurer vos tâches et routines';
+
+  @override
+  String get export => 'Exporter les données';
+
+  @override
+  String get exportDesc => 'Choisissez un dossier pour exporter les données';
+
+  @override
+  String get restore => 'Restaurer';
+
+  @override
+  String get restoreDesc =>
+      'Restaurer les tâches et routines depuis le fichier sélectionné';
+
+  @override
+  String get restoreWarning =>
+      'Restaurer depuis le fichier sélectionné ? La sauvegarde sera fusionnée avec vos données actuelles.';
+
+  @override
+  String get exportDone => 'Sauvegarde exportée';
+
+  @override
+  String get restoreDone => 'Sauvegarde restaurée';
+
+  @override
+  String get restoreInvalid => 'Restauration impossible : fichier invalide';
+
+  @override
+  String get restoreSchemaMismatch =>
+      'Restauration impossible : version de sauvegarde incompatible';
+
+  @override
   String get version => 'Version';
 }

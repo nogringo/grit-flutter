@@ -237,5 +237,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String get changelog => 'Registro de cambios';
 
   @override
+  String get backup => 'Copia de Seguridad';
+
+  @override
+  String get backupDesc => 'Exporta o restaura tus tareas y hábitos';
+
+  @override
+  String get export => 'Exportar datos';
+
+  @override
+  String get exportDesc => 'Todos los datos exportados a Descargas/Grit';
+
+  @override
+  String get restore => 'Restaurar';
+
+  @override
+  String get restoreDesc =>
+      'Restaura tareas y hábitos desde el archivo seleccionado';
+
+  @override
+  String get restoreWarning =>
+      '¿Restaurar desde el archivo seleccionado? La copia se combinará con tus datos actuales.';
+
+  @override
+  String get exportDone => 'Copia exportada';
+
+  @override
+  String get restoreDone => 'Copia restaurada';
+
+  @override
+  String get restoreInvalid => 'No se pudo restaurar: archivo no válido';
+
+  @override
+  String get restoreSchemaMismatch =>
+      'No se pudo restaurar: versión de copia incompatible';
+
+  @override
   String get version => 'Versión';
 }
