@@ -40,6 +40,7 @@ class HabitsPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.habits),
+        actionsPadding: const EdgeInsets.only(right: 8),
         actions: [
           IconButton(
             icon: const Icon(Icons.insights_outlined),
