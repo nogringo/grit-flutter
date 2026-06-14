@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/category.dart';
 import '../../../core/models/task.dart';
+import '../../../core/widgets/grit_choice_chip.dart';
 import '../../../l10n/app_localizations.dart';
 import '../task_state.dart';
 import '../tasks_controller.dart';
@@ -179,23 +180,10 @@ class _CategorySelector extends StatelessWidget {
           for (final category in state.categories)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 1),
-              child: ChoiceChip(
-                label: Text(category.name),
+              child: GritChoiceChip(
+                label: category.name,
                 selected: category.id == state.currentCategory?.id,
-                showCheckmark: false,
-                side: BorderSide.none,
-                shape: category.id == state.currentCategory?.id
-                    ? null
-                    : const StadiumBorder(),
-                backgroundColor:
-                    Theme.of(context).colorScheme.surfaceContainerHighest,
-                selectedColor: Theme.of(context).colorScheme.primary,
-                labelStyle: TextStyle(
-                  color: category.id == state.currentCategory?.id
-                      ? Theme.of(context).colorScheme.onPrimary
-                      : Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-                onSelected: (_) => onSelect(category),
+                onSelected: () => onSelect(category),
               ),
             ),
           const SizedBox(width: 4),

@@ -3,11 +3,16 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/theme/app_enums.dart';
+import '../../../core/theme/theme_builder.dart';
+import '../../../core/widgets/grit_choice_chip.dart';
 import '../../../l10n/app_localizations.dart';
 import '../settings_controller.dart';
 import 'enum_labels.dart';
+import 'widgets/palette_circle.dart';
+import 'widgets/settings_group.dart';
 
 class LookAndFeelPage extends ConsumerWidget {
   const LookAndFeelPage({super.key});
@@ -27,89 +32,118 @@ class LookAndFeelPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final settings = ref.watch(settingsControllerProvider);
     final controller = ref.read(settingsControllerProvider.notifier);
+    final dynamicLocked = settings.isMaterialYou && _osColorsSupported;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.lookAndFeel)),
-      body: ListView(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.brightness_6_outlined),
-            title: Text(l10n.appTheme),
-            trailing: DropdownButton<AppTheme>(
-              value: settings.appTheme,
-              underline: const SizedBox.shrink(),
-              items: [
-                for (final t in AppTheme.values)
-                  DropdownMenuItem(
-                    value: t,
-                    child: Text(appThemeLabel(t, l10n)),
-                  ),
-              ],
-              onChanged: (v) => v == null ? null : controller.setAppTheme(v),
+    return SettingsScaffold(
+      title: l10n.lookAndFeel,
+      groups: [
+        SettingsGroup(
+          children: [
+            _SelectorTile(
+              icon: Icons.brightness_6_outlined,
+              title: l10n.appTheme,
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final t in AppTheme.values)
+                    GritChoiceChip(
+                      label: appThemeLabel(t, l10n),
+                      selected: settings.appTheme == t,
+                      onSelected: () => controller.setAppTheme(t),
+                    ),
+                ],
+              ),
             ),
-          ),
-          SwitchListTile(
-            secondary: const Icon(Icons.auto_awesome),
-            title: Text(l10n.materialTheme),
-            subtitle: Text(
-              _osColorsSupported
+            SettingsTile(
+              icon: Icons.auto_awesome,
+              title: l10n.materialTheme,
+              subtitle: _osColorsSupported
                   ? l10n.materialThemeDesc
                   : l10n.materialThemeUnavailable,
+              trailing: Switch(
+                value: settings.isMaterialYou && _osColorsSupported,
+                onChanged:
+                    _osColorsSupported ? controller.setMaterialYou : null,
+              ),
             ),
-            value: settings.isMaterialYou && _osColorsSupported,
-            onChanged: _osColorsSupported ? controller.setMaterialYou : null,
-          ),
-          ListTile(
-            leading: const Icon(Icons.colorize_outlined),
-            title: Text(l10n.selectSeed),
-            subtitle: Text(l10n.selectSeedDesc),
-            enabled: !(settings.isMaterialYou && _osColorsSupported),
-            trailing: CircleAvatar(
-              backgroundColor: Color(settings.seedColor),
-              radius: 14,
+            SettingsTile(
+              icon: Icons.colorize_outlined,
+              title: l10n.selectSeed,
+              subtitle: l10n.selectSeedDesc,
+              enabled: !dynamicLocked,
+              trailing: CircleAvatar(
+                backgroundColor: Color(settings.seedColor),
+                radius: 14,
+              ),
+              onTap: dynamicLocked
+                  ? null
+                  : () => _pickSeedColor(context, ref, settings.seedColor),
             ),
-            onTap: () => _pickSeedColor(context, ref, settings.seedColor),
-          ),
-          ListTile(
-            leading: const Icon(Icons.style_outlined),
-            title: Text(l10n.paletteStyle),
-            enabled: !(settings.isMaterialYou && _osColorsSupported),
-            trailing: DropdownButton<PaletteStyle>(
-              value: settings.paletteStyle,
-              underline: const SizedBox.shrink(),
-              items: [
-                for (final p in PaletteStyle.values)
-                  DropdownMenuItem(value: p, child: Text(paletteStyleLabel(p))),
-              ],
-              onChanged: (v) =>
-                  v == null ? null : controller.setPaletteStyle(v),
+            _SelectorTile(
+              icon: Icons.style_outlined,
+              title: l10n.paletteStyle,
+              subtitle: paletteStyleLabel(settings.paletteStyle),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final p in PaletteStyle.values)
+                    Builder(
+                      builder: (context) {
+                        final scheme = ThemeBuilder.schemeFor(
+                          seedColor: settings.seedColor,
+                          paletteStyle: p,
+                          brightness: Theme.of(context).brightness,
+                        );
+                        return PaletteCircle(
+                          selected: settings.paletteStyle == p,
+                          onTap: () => controller.setPaletteStyle(p),
+                          overlayColor: scheme.primary,
+                          checkColor: scheme.onPrimary,
+                          colors: [
+                            scheme.primary,
+                            scheme.primaryContainer,
+                            scheme.secondary,
+                            scheme.secondaryContainer,
+                            scheme.tertiary,
+                            scheme.tertiaryContainer,
+                          ],
+                        );
+                      },
+                    ),
+                ],
+              ),
             ),
-          ),
-          ListTile(
-            leading: const Icon(Icons.font_download_outlined),
-            title: Text(l10n.font),
-            trailing: DropdownButton<AppFont>(
-              value: settings.font,
-              underline: const SizedBox.shrink(),
-              items: [
-                for (final f in AppFont.values)
-                  DropdownMenuItem(
-                    value: f,
-                    child: Text(appFontLabel(f, l10n)),
-                  ),
-              ],
-              onChanged: (v) => v == null ? null : controller.setFont(v),
+            _SelectorTile(
+              icon: Icons.font_download_outlined,
+              title: l10n.font,
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final f in AppFont.values)
+                    GritChoiceChip(
+                      label: appFontLabel(f, l10n),
+                      labelStyle: _fontStyle(f),
+                      selected: settings.font == f,
+                      onSelected: () => controller.setFont(f),
+                    ),
+                ],
+              ),
             ),
-          ),
-          SwitchListTile(
-            secondary: const Icon(Icons.dark_mode_outlined),
-            title: Text(l10n.useAmoled),
-            subtitle: Text(l10n.useAmoledDesc),
-            value: settings.isAmoled,
-            onChanged: controller.setAmoled,
-          ),
-        ],
-      ),
+            SettingsTile(
+              icon: Icons.dark_mode_outlined,
+              title: l10n.useAmoled,
+              subtitle: l10n.useAmoledDesc,
+              trailing: Switch(
+                value: settings.isAmoled,
+                onChanged: controller.setAmoled,
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 
@@ -147,5 +181,61 @@ class LookAndFeelPage extends ConsumerWidget {
     if (confirmed ?? false) {
       await ref.read(settingsControllerProvider.notifier).setSeedColor(picked);
     }
+  }
+}
+
+/// Renders each font's name in its own typeface, like Grit.
+TextStyle? _fontStyle(AppFont font) {
+  switch (font) {
+    case AppFont.poppins:
+      return GoogleFonts.poppins();
+    case AppFont.inter:
+      return GoogleFonts.inter();
+    case AppFont.manrope:
+      return GoogleFonts.manrope();
+    case AppFont.montserrat:
+      return GoogleFonts.montserrat();
+    case AppFont.figtree:
+      return GoogleFonts.figtree();
+    case AppFont.outfit:
+      return GoogleFonts.outfit();
+    case AppFont.googleSans:
+      return GoogleFonts.inter();
+    case AppFont.systemDefault:
+      return null;
+  }
+}
+
+/// A settings row whose control is a full-width selector placed below the
+/// title (theme/font), matching Grit's layout.
+class _SelectorTile extends StatelessWidget {
+  const _SelectorTile({
+    required this.icon,
+    required this.title,
+    required this.child,
+    this.subtitle,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ListTile(
+          leading: Icon(icon),
+          title: Text(title),
+          subtitle: subtitle == null ? null : Text(subtitle!),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 52, right: 16, bottom: 12),
+          child: Align(alignment: Alignment.centerLeft, child: child),
+        ),
+      ],
+    );
   }
 }
