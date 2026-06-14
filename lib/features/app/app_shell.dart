@@ -17,7 +17,7 @@ class AppShell extends StatelessWidget {
   /// Below this width a bottom bar is used; at or above it, a side rail.
   static const double _railBreakpoint = 600;
 
-  /// At or above this width the rail shows labels next to icons (extended).
+  /// At or above this width the rail is extended (labels inline with icons).
   static const double _extendedRailBreakpoint = 1100;
 
   void _goBranch(int index) {
@@ -44,7 +44,7 @@ class AppShell extends StatelessWidget {
         label: l10n.habits,
       ),
       _Destination(
-        icon: Icons.settings_outlined,
+        icon: Icons.settings,
         selectedIcon: Icons.settings,
         label: l10n.settings,
       ),
@@ -57,6 +57,9 @@ class AppShell extends StatelessWidget {
           return Scaffold(
             body: navigationShell,
             bottomNavigationBar: NavigationBar(
+              // Show the label only for the selected destination, like Grit.
+              labelBehavior:
+                  NavigationDestinationLabelBehavior.onlyShowSelected,
               selectedIndex: navigationShell.currentIndex,
               onDestinationSelected: _goBranch,
               destinations: [
@@ -77,9 +80,11 @@ class AppShell extends StatelessWidget {
             children: [
               NavigationRail(
                 extended: extended,
+                // Extended shows labels inline; when compact, show the label
+                // only for the selected destination, like Grit.
                 labelType: extended
                     ? NavigationRailLabelType.none
-                    : NavigationRailLabelType.all,
+                    : NavigationRailLabelType.selected,
                 selectedIndex: navigationShell.currentIndex,
                 onDestinationSelected: _goBranch,
                 destinations: [
