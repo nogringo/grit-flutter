@@ -34,6 +34,7 @@ class TasksPage extends ConsumerWidget {
               ),
           ],
         ),
+        actionsPadding: const EdgeInsets.only(right: 8),
         actions: [
           if (state.completedTasks.isNotEmpty)
             IconButton(
@@ -203,6 +204,10 @@ class _CategorySelector extends StatelessWidget {
             tooltip: AppLocalizations.of(context).addCategory,
             onPressed: onAddCategory,
           ),
+          // Explicit gap so the spacing is consistent across platforms
+          // (desktop uses a compact VisualDensity that would otherwise make
+          // the two buttons touch).
+          const SizedBox(width: 4),
           IconButton.filledTonal(
             icon: const Icon(Icons.edit),
             tooltip: AppLocalizations.of(context).editCategories,
