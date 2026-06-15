@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/notifications/notification_service.dart';
 import '../../core/theme/app_enums.dart';
 import 'settings_state.dart';
 
@@ -127,6 +128,8 @@ class SettingsController extends Notifier<SettingsState> {
   Future<void> setNotificationsEnabled(bool value) async {
     state = state.copyWith(notificationsEnabled: value);
     await _prefs.setBool(_kNotifications, value);
+    // Reschedule (or clear) every reminder to reflect the new setting.
+    await ref.read(notificationServiceProvider).reconcileAll();
   }
 
   Future<void> setBiometricLockEnabled(bool value) async {

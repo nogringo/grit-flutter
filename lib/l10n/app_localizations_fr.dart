@@ -217,6 +217,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Montrer les habitudes d\'abord au démarrage de l\'appli';
 
   @override
+  String get pauseNotifications => 'Mettre en pause les notifications';
+
+  @override
+  String get pauseNotificationsDesc =>
+      'Mettre en pause toutes les notifications de l\'appli';
+
+  @override
   String get language => 'Langue';
 
   @override

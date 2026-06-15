@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/category.dart';
 import '../../core/models/task.dart';
+import '../../core/notifications/notification_service.dart';
 import '../settings/settings_controller.dart';
 import 'task_state.dart';
 import 'tasks_repository.dart';
@@ -33,6 +34,8 @@ class TasksController extends Notifier<TaskState> {
   bool _editMode = false;
 
   TasksRepository get _repo => ref.read(tasksRepositoryProvider);
+  NotificationService get _notifications =>
+      ref.read(notificationServiceProvider);
 
   @override
   TaskState build() {
@@ -98,17 +101,24 @@ class TasksController extends Notifier<TaskState> {
 
   Future<void> upsertTask(Task task) async {
     // Completing a task clears its reminder, matching the original.
-    if (task.status) {
-      await _repo.upsertTask(task.copyWith(clearReminder: true));
+    final toSave = task.status ? task.copyWith(clearReminder: true) : task;
+    final id = await _repo.upsertTask(toSave);
+    final saved = toSave.copyWith(id: id);
+    if (ref.read(settingsControllerProvider).notificationsEnabled) {
+      await _notifications.scheduleTask(saved);
     } else {
-      await _repo.upsertTask(task);
+      await _notifications.cancelTask(saved.id);
     }
   }
 
-  Future<void> deleteTask(Task task) => _repo.deleteTask(task);
+  Future<void> deleteTask(Task task) async {
+    await _notifications.cancelTask(task.id);
+    await _repo.deleteTask(task);
+  }
 
   Future<void> deleteCompletedTasks() async {
     for (final task in _completed) {
+      await _notifications.cancelTask(task.id);
       await _repo.deleteTask(task);
     }
   }
@@ -133,6 +143,10 @@ class TasksController extends Notifier<TaskState> {
     if (_currentCategoryId == category.id) {
       final remaining = _tasks.keys.where((c) => c.id != category.id);
       _currentCategoryId = remaining.isNotEmpty ? remaining.first.id : null;
+    }
+    // The tasks are removed by the cascade; cancel their reminders first.
+    for (final task in _tasks[category] ?? const <Task>[]) {
+      await _notifications.cancelTask(task.id);
     }
     await _repo.deleteCategory(category);
   }

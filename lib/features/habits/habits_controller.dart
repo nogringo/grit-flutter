@@ -6,6 +6,7 @@ import '../../core/analytics/analytics_builder.dart';
 import '../../core/models/analytics.dart';
 import '../../core/models/habit.dart';
 import '../../core/models/habit_status.dart';
+import '../../core/notifications/notification_service.dart';
 import '../../core/time/time_utils.dart';
 import '../settings/settings_controller.dart';
 import 'habit_state.dart';
@@ -32,6 +33,8 @@ class HabitsController extends Notifier<HabitState> {
   bool _compactView = false;
 
   HabitsRepository get _repo => ref.read(habitsRepositoryProvider);
+  NotificationService get _notifications =>
+      ref.read(notificationServiceProvider);
 
   @override
   HabitState build() {
@@ -79,9 +82,20 @@ class HabitsController extends Notifier<HabitState> {
 
   // --- Actions -------------------------------------------------------------
 
-  Future<void> upsertHabit(Habit habit) => _repo.upsertHabit(habit);
+  Future<void> upsertHabit(Habit habit) async {
+    final id = await _repo.upsertHabit(habit);
+    final saved = habit.copyWith(id: id);
+    if (ref.read(settingsControllerProvider).notificationsEnabled) {
+      await _notifications.scheduleHabit(saved);
+    } else {
+      await _notifications.cancelHabit(saved.id);
+    }
+  }
 
-  Future<void> deleteHabit(Habit habit) => _repo.deleteHabit(habit.id);
+  Future<void> deleteHabit(Habit habit) async {
+    await _notifications.cancelHabit(habit.id);
+    await _repo.deleteHabit(habit.id);
+  }
 
   /// Toggles completion of [habit] on [date] (defaults to today).
   Future<void> toggleStatus(Habit habit, [DateTime? date]) async {

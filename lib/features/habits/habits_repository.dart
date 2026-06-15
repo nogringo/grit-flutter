@@ -39,7 +39,9 @@ class HabitsRepository {
     return rows.map((r) => r.toModel()).toList();
   }
 
-  Future<void> upsertHabit(Habit habit) {
+  /// Inserts or updates [habit], returning its row id (the generated id for a
+  /// new habit, or the existing id otherwise).
+  Future<int> upsertHabit(Habit habit) async {
     final companion = HabitsCompanion(
       id: habit.id == 0 ? const Value.absent() : Value(habit.id),
       title: Value(habit.title),
@@ -49,7 +51,10 @@ class HabitsRepository {
       orderIndex: Value(habit.index),
       reminder: Value(habit.reminder),
     );
-    return _db.into(_db.habits).insertOnConflictUpdate(companion);
+    final rowId = await _db
+        .into(_db.habits)
+        .insertOnConflictUpdate(companion);
+    return habit.id == 0 ? rowId : habit.id;
   }
 
   Future<void> deleteHabit(int habitId) {

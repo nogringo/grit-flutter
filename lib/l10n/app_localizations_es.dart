@@ -215,6 +215,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Mostrar la página de hábitos primero al iniciar la aplicación';
 
   @override
+  String get pauseNotifications => 'Pausar Notificaciones';
+
+  @override
+  String get pauseNotificationsDesc =>
+      'Pausar todas las notificaciones de la aplicación';
+
+  @override
   String get language => 'Idioma';
 
   @override

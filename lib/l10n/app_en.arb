@@ -336,6 +336,16 @@
     "description": "Supporting text under the starting-page setting."
   },
 
+  "pauseNotifications": "Pause Notifications",
+  "@pauseNotifications": {
+    "description": "Settings toggle that stops all habit and task reminder notifications."
+  },
+
+  "pauseNotificationsDesc": "Pause all app notifications",
+  "@pauseNotificationsDesc": {
+    "description": "Supporting text under the pause-notifications setting."
+  },
+
   "language": "Language",
   "@language": {
     "description": "Settings entry for the app display language."

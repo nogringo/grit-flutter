@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/db/database.dart';
+import 'core/notifications/notification_service.dart';
 import 'core/providers.dart';
 import 'core/theme/app_enums.dart';
 import 'core/theme/theme_builder.dart';
@@ -47,6 +48,11 @@ class _GritAppState extends ConsumerState<GritApp> {
     _router = createAppRouter(
       initialLocation: startingPage == AppSection.habits ? '/habits' : '/tasks',
     );
+
+    // Set up notifications, then reschedule every reminder (the OS drops
+    // scheduled notifications on reboot, so this re-arms them on launch).
+    final notifications = ref.read(notificationServiceProvider);
+    notifications.init().then((_) => notifications.reconcileAll());
   }
 
   ThemeMode _themeMode(AppTheme t) => switch (t) {

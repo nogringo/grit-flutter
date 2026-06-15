@@ -502,6 +502,18 @@ abstract class AppLocalizations {
   /// **'Show habits page first at app startup'**
   String get showHabitsDesc;
 
+  /// Settings toggle that stops all habit and task reminder notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause Notifications'**
+  String get pauseNotifications;
+
+  /// Supporting text under the pause-notifications setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause all app notifications'**
+  String get pauseNotificationsDesc;
+
   /// Settings entry for the app display language.
   ///
   /// In en, this message translates to:

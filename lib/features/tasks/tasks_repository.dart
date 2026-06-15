@@ -68,7 +68,9 @@ class TasksRepository {
     );
   }
 
-  Future<void> upsertTask(Task task) {
+  /// Inserts or updates [task], returning its row id (the generated id for a
+  /// new task, or the existing id otherwise).
+  Future<int> upsertTask(Task task) async {
     final companion = TasksCompanion(
       id: task.id == 0 ? const Value.absent() : Value(task.id),
       categoryId: Value(task.categoryId),
@@ -77,7 +79,8 @@ class TasksRepository {
       status: Value(task.status),
       reminder: Value(task.reminder),
     );
-    return _db.into(_db.tasks).insertOnConflictUpdate(companion);
+    final rowId = await _db.into(_db.tasks).insertOnConflictUpdate(companion);
+    return task.id == 0 ? rowId : task.id;
   }
 
   Future<void> deleteTask(Task task) {

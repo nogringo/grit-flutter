@@ -70,6 +70,16 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
             ),
+            // "Pause" inverts the stored "enabled" flag, like Grit.
+            SettingsTile(
+              title: l10n.pauseNotifications,
+              subtitle: l10n.pauseNotificationsDesc,
+              trailing: Switch(
+                value: !settings.notificationsEnabled,
+                onChanged: (paused) =>
+                    controller.setNotificationsEnabled(!paused),
+              ),
+            ),
           ],
         ),
 

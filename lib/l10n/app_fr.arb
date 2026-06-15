@@ -67,6 +67,8 @@
   "startingDay": "Démarrer les semaines le dimanche",
   "showHabits": "Montrer les habitudes d'abord",
   "showHabitsDesc": "Montrer les habitudes d'abord au démarrage de l'appli",
+  "pauseNotifications": "Mettre en pause les notifications",
+  "pauseNotificationsDesc": "Mettre en pause toutes les notifications de l'appli",
   "language": "Langue",
   "aboutMotivation": "Il existe beaucoup d'applis de tâches et de suivi d'habitudes, mais peu réunissent les fonctionnalités et le design soigné de Grit. Cette réécriture Flutter porte Grit sur une base de code unique tournant sur les six plateformes Flutter (iOS, Android, web, macOS, Windows et Linux), dont iOS, que l'originale ne couvre pas.",
   "sourceCode": "Code source",

@@ -214,6 +214,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showHabitsDesc => 'Show habits page first at app startup';
 
   @override
+  String get pauseNotifications => 'Pause Notifications';
+
+  @override
+  String get pauseNotificationsDesc => 'Pause all app notifications';
+
+  @override
   String get language => 'Language';
 
   @override
